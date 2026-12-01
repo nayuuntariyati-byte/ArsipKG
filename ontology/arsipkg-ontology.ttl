@@ -28,7 +28,7 @@
         Lembaga, Pejabat, Tanggal, Kategori) and their relations, with explicit
         alignment to the Legal Knowledge Interchange Format (LKIF) and
         Dublin Core Terms. The ontology supports the ArsipKG-Auto knowledge
-        graph (1,211 individuals, 1,911 axioms) populated from the ArsipDataset
+        graph (1,211 individuals, 1,903 axioms) populated from the ArsipDataset
         corpus (614 regulations spanning 1961-2025)."""@en ;
     dc:rights "Creative Commons Attribution 4.0 International (CC BY 4.0)" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -220,10 +220,10 @@ arsip:berlakuPada a owl:ObjectProperty ;
 # -----------------------------------------------------------------------------
 arsip:dicabutOleh a owl:ObjectProperty ;
     rdfs:label "dicabut oleh"@id , "revoked by"@en ;
-    rdfs:comment """Relates a Regulation to the Official who revoked it
+    rdfs:comment """Relates a Regulation to the Regulation that revoked (superseded) it
         (when status = dicabut)."""@en ;
     rdfs:domain arsip:Peraturan ;
-    rdfs:range arsip:Pejabat .
+    rdfs:range arsip:Peraturan .
 
 # -----------------------------------------------------------------------------
 # 6. menggantikan (supersedes - full revocation)

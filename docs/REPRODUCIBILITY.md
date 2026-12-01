@@ -11,9 +11,9 @@ This document provides exact steps to reproduce the key results from the paper.
 | Stage 3A precision | §5.2 | 0.994 |
 | Inter-annotator κ (classification) | §4.6 | 0.9504 |
 | Inter-annotator κ (triples) | §5.2 | 0.748 |
-| KG: nodes / edges | §5.3 | 1,211 / 1,911 |
-| QA retention | §5.5 | 103.1% |
-| Wilcoxon p (KG-Auto vs Semi-manual) | §5.5 | 0.027 |
+| KG: nodes / edges | §5.3 | 1,211 / 1,903 |
+| Coverage ablation: Wilcoxon 100% vs 50% | §5.5 | p = 0.561 (n.s.) |
+| Coverage ablation: Mann-Kendall trend | §5.5 | p = 0.462 (n.s.) |
 
 ## Step 1: Data Preparation
 
@@ -66,7 +66,7 @@ python code/evaluation/evaluate_classification.py \
 python code/pipeline/stage3a_metadata.py  # ~0.06 s for 614 docs
 python code/pipeline/stage3b_llm_titles.py  # ~10 min on NVIDIA L4
 python code/pipeline/stage4_kg_population.py --format ttl,nt,cypher
-# Expected: 1,211 individuals, 1,911 axioms
+# Expected: 1,211 individuals, 1,903 edges
 ```
 
 ## Step 5: Inter-Annotator Validation

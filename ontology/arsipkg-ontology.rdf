@@ -97,10 +97,10 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
     <rdfs:label xml:lang="id">dicabut oleh</rdfs:label>
     <rdfs:label xml:lang="en">revoked by</rdfs:label>
-    <rdfs:comment xml:lang="en">Relates a Regulation to the Official who revoked it
+    <rdfs:comment xml:lang="en">Relates a Regulation to the Regulation that revoked (superseded) it
         (when status = dicabut).</rdfs:comment>
     <rdfs:domain rdf:resource="https://w3id.org/arsipkg/ontology/v1#Peraturan"/>
-    <rdfs:range rdf:resource="https://w3id.org/arsipkg/ontology/v1#Pejabat"/>
+    <rdfs:range rdf:resource="https://w3id.org/arsipkg/ontology/v1#Peraturan"/>
   </rdf:Description>
   <rdf:Description rdf:about="https://w3id.org/arsipkg/ontology/v1">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
@@ -116,7 +116,7 @@
         Lembaga, Pejabat, Tanggal, Kategori) and their relations, with explicit
         alignment to the Legal Knowledge Interchange Format (LKIF) and
         Dublin Core Terms. The ontology supports the ArsipKG-Auto knowledge
-        graph (1,211 individuals, 1,911 axioms) populated from the ArsipDataset
+        graph (1,211 individuals, 1,903 axioms) populated from the ArsipDataset
         corpus (614 regulations spanning 1961-2025).</dc:description>
     <dc:rights>Creative Commons Attribution 4.0 International (CC BY 4.0)</dc:rights>
     <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>

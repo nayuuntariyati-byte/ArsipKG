@@ -7,7 +7,7 @@
 
 ArsipOnto is a domain ontology for representing Indonesian government regulatory archives. It models the core entities (`Peraturan`, `Lembaga`, `Pejabat`, `Tanggal`, `Kategori`) and their relations, with explicit alignment to internationally recognized vocabularies: **LKIF** (Legal Knowledge Interchange Format), **Dublin Core Terms**, **SKOS** (Simple Knowledge Organization System), and **FOAF** (Friend of a Friend).
 
-The ontology underpins the **ArsipKG-Auto** knowledge graph (1,211 individuals, 1,911 axioms) populated from the **ArsipDataset** corpus of 614 regulations spanning 1961–2025.
+The ontology underpins the **ArsipKG-Auto** knowledge graph (1,211 individuals, 1,903 edges) populated from the **ArsipDataset** corpus of 614 regulations spanning 1961–2025.
 
 ## Quick Statistics
 

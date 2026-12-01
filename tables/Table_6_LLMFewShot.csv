@@ -1,8 +1,9 @@
-Relation,Source,N triples,Precision,Notes
-menerbitkan,Stage 3A,609,1.0,"Pemrakarsa field, normalized"
-mengatur,Stage 3A,598,0.994,Taxonomy label — 6 mismatches due to entity normalization
-berlakuPada,Stage 3A,539,1.0,"Effective date, ISO-normalized"
-ditetapkanOleh,Stage 3A,62,1.0,Enacting official
-dicabutOleh,Stage 3A,47,1.0,Status: superseded
-menggantikan,Stage 3B,39,0.487,"Full revocation, LLM-extracted"
-menggantikan_sebagian,Stage 3B,17,0.176,"Partial amendment, LLM-extracted"
+Relation,Source,N edges (KG),Precision,Gold sample,Notes
+menerbitkan,Stage 3A,609,1.0,100,"Pemrakarsa field, normalized"
+mengatur,Stage 3A,609,0.98,100,"Taxonomy label (609 edges, 598 exact-match correct)"
+berlakuPada,Stage 3A,535,1.0,94,"Effective date, ISO-normalized"
+ditetapkanOleh,Stage 3A,62,1.0,13,Enacting official
+dicabutOleh,Stage 3A,47,0.778,9,Status: superseded (Peraturan → Peraturan)
+menggantikan,Stage 3B,6,0.222,18,Full revocation; LLM over-predicts (see §5.6)
+menggantikan_sebagian,Stage 3B,35,1.0,5,Partial amendment; many reclassified from menggantikan
+TOTAL edges,,1903,,,609+609+535+62+47+6+35

@@ -6,7 +6,7 @@ torch>=2.0.0,<3.0.0
 transformers>=4.40.0
 accelerate>=0.30.0
 bitsandbytes>=0.43.0           # 4-bit NF4 quantization (Stage 2 + 3B)
-peft>=0.10.0                   # QLoRA support
+peft>=0.10.0                   # optional; not used for few-shot inference (inference-only, no fine-tuning)
 sentencepiece>=0.2.0           # LLaMA tokenizer
 
 # Classical ML

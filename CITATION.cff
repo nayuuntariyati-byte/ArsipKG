@@ -2,14 +2,14 @@ cff-version: 1.2.0
 title: "ArsipKG: Indonesian Government Regulatory Archives Knowledge Graph"
 message: "If you use this dataset, please cite the accompanying paper and this Zenodo deposit."
 type: dataset
-version: 1.0.0
-date-released: 2026-06-05
-doi: 10.5281/zenodo.XXXXXXX
+version: 1.1.0
+date-released: 2026-12-01
+doi: 10.5281/zenodo.20569080
 license: CC-BY-4.0
 license-url: "https://creativecommons.org/licenses/by/4.0/"
 url: "https://github.com/YOUR-USERNAME/ArsipKG"
 repository-code: "https://github.com/YOUR-USERNAME/ArsipKG"
-repository-artifact: "https://zenodo.org/record/XXXXXXX"
+repository-artifact: "https://zenodo.org/record/20569080"
 
 authors:
   - family-names: Untariyati
@@ -65,7 +65,7 @@ abstract: >
   includes: (1) ArsipDataset, a curated corpus of 614 archival regulations
   from 133 institutions spanning 1961-2025; (2) ArsipOnto, a formal OWL 2 DL
   ontology aligned with LKIF, Dublin Core Terms, SKOS, and FOAF; (3)
-  ArsipKG-Auto, a populated knowledge graph with 1,211 individuals and 1,911
+  ArsipKG-Auto, a populated knowledge graph with 1,211 individuals and 1,903
   axioms; (4) ArsipQA-v1, a benchmark of 90 question-answer pairs across 7
   question types; (5) a validation dataset of 26 stratified documents
   independently annotated by two domain experts (Cohen's kappa = 0.9504); and

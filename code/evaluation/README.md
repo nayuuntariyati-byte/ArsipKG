@@ -5,7 +5,7 @@
 | `compute_kappa.py` | Cohen's κ inter-annotator agreement | κ = 0.9504 |
 | `evaluate_classification.py` | Macro-F1 per category | F1 = 0.963 (best) |
 | `evaluate_triples.py` | Triple precision vs gold standard | P = 0.994 (Stage 3A) |
-| `evaluate_qa.py` | BERTScore, ROUGE-L, Wilcoxon | retention = 103.1% |
+| `evaluate_qa.py` | BERTScore, ROUGE-L, Wilcoxon | coverage ablation: no significant KG benefit (p = 0.561) |
 
 ## Quick Run
 

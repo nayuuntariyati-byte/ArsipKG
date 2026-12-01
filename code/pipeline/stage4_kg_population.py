@@ -1,7 +1,7 @@
 """
 Stage 4: Knowledge Graph Population.
 Ingests triples into Neo4j, deduplicates entities, exports to RDF.
-Final KG: 1,211 individuals, 1,911 axioms, single connected component.
+Final KG: 1,211 individuals, 1,903 edges, single connected component.
 """
 
 import argparse

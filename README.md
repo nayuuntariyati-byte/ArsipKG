@@ -14,14 +14,15 @@ This repository provides the complete experimental package for automated knowled
 - **ArsipDataset**: A curated corpus of 614 Indonesian government regulations on archival administration (1961–2025, from 133 institutions)
 - **ArsipOnto**: A formal OWL 2 DL ontology (16 classes, 9 object properties, 10 datatype properties, ~375 TBox axioms) aligned with LKIF, Dublin Core Terms, SKOS, and FOAF; validated via 20 SPARQL competency questions.
 - **ArsipKG-Auto**: A populated knowledge graph with 1,211 nodes and 1,903 edges (single connected component); 1.09× graph expansion beyond source corpus via Stage 3B supersession discovery.
-- **ArsipQA-v1**: A benchmark of 90 question-answer pairs across 7 question types
+- **ArsipQA-v1**: A benchmark of 90 question-answer pairs across 7 question types (used for the KG coverage ablation study)
+- **ArsipQA-v1-final**: An 86-question benchmark (one type per Cypher template) deterministically regenerated from the final ArsipKG-Auto, used for the Cypher-template exact-match evaluation
 - **Three Inter-Annotator Validation Datasets**:
   - Classification IAA: 26 stratified documents, two annotators, Cohen's κ = **0.9504** (almost perfect)
   - Triple extraction gold standard: 339 triples across 99 documents, two annotators, Cohen's κ = **0.7482** (substantial)
   - QA benchmark quality validation: 100 QA pairs assessed by two annotators for factual correctness, natural language, and unambiguity
 - **Experimental Code**: Four-stage pipeline implementation including baselines and evaluation scripts
 - **Coverage Ablation Study**: Systematic 5-level sampling (0%, 25%, 50%, 75%, 100%; seed=42) evaluating KG completeness impact on downstream QA
-- **Seven Parameterized Cypher Templates** (Appendix B): Structured query interface achieving 1.000 exact-match precision on the ArsipQA-v1 benchmark
+- **Seven Parameterized Cypher Templates** (Appendix B): Structured query interface achieving 1.000 exact-match precision on the 86-question ArsipQA-v1-final benchmark (regenerated from the final KG)
 - **3B vs 8B Robustness Analysis**: Comparative evaluation of LLaMA-3.1-8B and LLaMA-3.2-3B across k-shot configurations (k ∈ {0, 3, 5, 10})
 - **Colab Notebooks**: Google Colab notebooks for end-to-end reproduction on free-tier GPU
 
@@ -39,7 +40,7 @@ This repository provides the complete experimental package for automated knowled
 | Inter-annotator agreement (triples, 339 rows, 100 docs) | κ = **0.7482** | Substantial |
 | KG structural | 1,211 nodes, 1,903 edges | 1 connected component |
 | Graph expansion beyond source corpus | **1.09×** | 55 external Peraturan materialized |
-| Cypher templates precision (Appendix B, ArsipQA-v1) | **1.000** | Exact match on 90/90 questions |
+| Cypher templates precision (Appendix B, ArsipQA-v1-final) | **1.000** | Exact match on 86/86 questions (regenerated from final KG) |
 | Coverage ablation trend (Mann-Kendall, 5 levels) | S = −4, p = 0.462 | Not significant |
 | Coverage ablation (Wilcoxon 100% vs 50%) | W = 1,148, p = 0.561 | Not significant |
 
@@ -64,8 +65,10 @@ ArsipKG/
 │   │       └── test.csv               # 62 documents
 │   │
 │   ├── arsipqa-v1/                    # QA benchmark
-│   │   ├── arsipqa_v1.jsonl           # 90 QA pairs across 7 types
+│   │   ├── arsipqa_v1.jsonl           # 90 QA pairs (coverage ablation)
 │   │   ├── arsipqa_v1.csv             # Same data in CSV
+│   │   ├── arsipqa_v1_final.jsonl     # 86 QA pairs regenerated from final KG (Cypher eval)
+│   │   ├── arsipqa_v1_final.csv       # Same data in CSV
 │   │   └── README.md                  # Question type taxonomy
 │   │
 │   ├── validation/                    # Three inter-annotator validation exercises
@@ -219,12 +222,16 @@ python code/pipeline/coverage_ablation.py \
 ```bash
 # Load ArsipKG-Auto into Neo4j (see previous section), then:
 python code/cypher_templates/qa_dispatcher.py \
-    --benchmark data/arsipqa-v1/arsipqa_v1.jsonl \
+    --benchmark data/arsipqa-v1/arsipqa_v1_final.jsonl \
     --neo4j-uri bolt://localhost:7687 \
     --neo4j-user neo4j \
     --neo4j-password YOUR_PASSWORD
 
-# Expected: 90/90 exact-match precision (1.000) across all 7 template types
+# Expected: 86/86 exact-match precision (1.000) across all 7 template types
+#
+# No Neo4j? Reproduce directly from the Cypher dump:
+#   python code/cypher_templates/cypher_qa_regenerate_and_eval.py \
+#       --kg data/arsipkg-auto/arsipkg-auto.cypher --out data/arsipqa-v1/arsipqa_v1_final.jsonl
 ```
 
 ### Run Inter-Annotator Validation
@@ -313,7 +320,7 @@ If you use this work in your research, please cite:
           Widodo, Aris Puji and Uliniansyah, M. Teduh},
   year={2026},
   publisher={Zenodo},
-  version={1.0.0},
+  version={1.1.0},
   doi={10.5281/zenodo.20569080},
   url={https://github.com/nayuuntariyati-byte/ArsipKG}
 }

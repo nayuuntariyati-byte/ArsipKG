@@ -1,0 +1,27 @@
+{
+  "0.0": {
+    "label": "0% (No-KG)",
+    "bertscore_mean": 0.6685293316841125,
+    "bertscore_std": 0.07445959746837616
+  },
+  "0.25": {
+    "label": "25%",
+    "bertscore_mean": 0.6357258558273315,
+    "bertscore_std": 0.07588615268468857
+  },
+  "0.5": {
+    "label": "50%",
+    "bertscore_mean": 0.6284127235412598,
+    "bertscore_std": 0.0737934559583664
+  },
+  "0.75": {
+    "label": "75%",
+    "bertscore_mean": 0.6281290650367737,
+    "bertscore_std": 0.07376253604888916
+  },
+  "1.0": {
+    "label": "100% (Full)",
+    "bertscore_mean": 0.6365129351615906,
+    "bertscore_std": 0.07042287290096283
+  }
+}
